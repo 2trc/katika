@@ -24,7 +24,7 @@ from datetime import datetime, timedelta
 from datetime import date
 import calendar
 
-from anycluster.MapClusterer import MapClusterer
+from apps.anycluster.MapClusterer import MapClusterer
 
 import logging
 

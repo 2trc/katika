@@ -311,7 +311,7 @@ INSTALLED_APPS = (
     'mapwidgets',
     'crispy_forms',
     'django.contrib.gis',
-    'anycluster',
+    'apps.anycluster',
     #'mylocation',
     #'smth',
     #'moderation',

@@ -1,5 +1,5 @@
 from django.conf.urls import url
-from anycluster import views
+from apps.anycluster import views
 from django.conf import settings
 
 urlpatterns = [

@@ -1,6 +1,6 @@
 from django.http import HttpResponse
 from django.shortcuts import render
-from anycluster.MapClusterer import MapClusterer
+from apps.anycluster.MapClusterer import MapClusterer
 from django.conf import settings
 from django.apps import apps
 from django.contrib.gis.geos import GEOSGeometry

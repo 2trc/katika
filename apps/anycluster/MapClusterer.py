@@ -65,7 +65,7 @@ LICENSE: GPL
 ---------------------------------------------------------------------------------------'''
 
 import json, math, numbers, decimal
-from anycluster.MapTools import MapTools
+from apps.anycluster.MapTools import MapTools
 from django.contrib.gis.geos import Point, GEOSGeometry
 from django.contrib.gis.gdal import SpatialReference, CoordTransform
 from django.db import connections

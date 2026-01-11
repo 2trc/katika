@@ -63,7 +63,7 @@ urlpatterns += [
     # url("^busted", busted, name="busted"),#, {"slug": "/"}, name="home"),
     #url("^eseka/", include("eseka.urls")),
 
-    url(r'anycluster/', include('anycluster.urls')),
+    url(r'anycluster/', include('apps.anycluster.urls')),
     url(r'^incident/', include('apps.incident.urls')),
     #url(r'^kthesis/', include('kthesis.urls')),
     #url(r'^khistory/', include('khistory.urls')),
