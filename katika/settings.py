@@ -296,9 +296,9 @@ INSTALLED_APPS = (
     'apps.person',
 #    'eseka',
     'apps.incident',
-    #'kthesis',
+    'apps.kthesis',
     'apps.kblog',
-    #'khistory',
+    'apps.khistory',
     'apps.jailed',
     'apps.covid19',
     'apps.transcribe',
@@ -431,7 +431,7 @@ DEBUG_TOOLBAR_PANELS = [
     'debug_toolbar.panels.profiling.ProfilingPanel',
 ]
 
-ANYCLUSTER_GEODJANGO_MODEL = "apps.incident.Incident"
+ANYCLUSTER_GEODJANGO_MODEL = "incident.Incident"
 ANYCLUSTER_COORDINATES_COLUMN = "location"
 
 LOGIN_REDIRECT_URL = 'home'

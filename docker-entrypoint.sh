@@ -23,7 +23,7 @@ psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=1 
   -f /app/config_french_unaccent.sql
 
 if [ "${DJANGO_RUN_MIGRATIONS:-1}" = "1" ]; then
-  python manage.py migrate --noinput
+  python manage.py migrate --noinput --run-syncdb
 fi
 
 if [ "${DJANGO_AUTO_POPULATE:-1}" = "1" ]; then

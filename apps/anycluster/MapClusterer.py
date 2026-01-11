@@ -563,11 +563,23 @@ class MapClusterer():
 
                 geos_geometry = geometry_dic["geos"]
                 k = geometry_dic["k"]
+
+                cursor = connections["default"].cursor()
+                cursor.execute('''
+                    SELECT COUNT(*)
+                    FROM "%s"
+                    WHERE %s IS NOT NULL AND ST_Intersects(%s, ST_GeometryFromText('%s') ) %s
+                ''' % (geo_table, geo_column_str, geo_column_str, geos_geometry.ewkt, filterstring))
+                count = cursor.fetchone()[0]
+                if count < 1:
+                    continue
+                if k > count:
+                    k = count
                 
                 kclusters_queryset = Gis.objects.raw('''
                     SELECT kmeans AS id, count(*), ST_AsText(ST_Centroid(ST_Collect(%s))) AS %s %s
                     FROM ( 
-                      SELECT %s kmeans(ARRAY[ST_X(%s), ST_Y(%s)], %s) OVER () AS kmeans, %s
+                      SELECT %s ST_ClusterKMeans(%s, %s) OVER () AS kmeans, %s
                       FROM "%s" WHERE %s IS NOT NULL AND ST_Intersects(%s, ST_GeometryFromText('%s') ) %s
                     ) AS ksub
 
@@ -575,7 +587,7 @@ class MapClusterer():
                     ORDER BY kmeans;
                     
                 ''' % (geo_column_str, geo_column_str, pin_qry[0],
-                       pin_qry[1], geo_column_str, geo_column_str, k, geo_column_str,
+                       pin_qry[1], geo_column_str, k, geo_column_str,
                        geo_table, geo_column_str, geo_column_str, geos_geometry.ewkt, filterstring) )
             
                 kclusters = list(kclusters_queryset)
@@ -705,13 +717,24 @@ class MapClusterer():
         kmeans_list = self.params["ids"]
         kmeans_string = (",").join(str(k) for k in kmeans_list)
 
+        cursor = connections["default"].cursor()
+        cursor.execute('''
+            SELECT COUNT(*)
+            FROM "%s"
+            WHERE %s IS NOT NULL AND ST_Intersects(%s, ST_GeometryFromText('%s', %s) ) %s
+        ''' % (geo_table, geo_column_str, geo_column_str, query_geometry.ewkt, self.db_srid, filterstring))
+        count = cursor.fetchone()[0]
+        if count < 1:
+            return []
+        k = BASE_K if BASE_K <= count else count
+
         entries_queryset = Gis.objects.raw('''
                     SELECT * FROM ( 
-                      SELECT kmeans(ARRAY[ST_X(%s), ST_Y(%s)], %s) OVER () AS kmeans, "%s".*
+                      SELECT ST_ClusterKMeans(%s, %s) OVER () AS kmeans, "%s".*
                       FROM "%s" WHERE %s IS NOT NULL AND ST_Intersects(%s, ST_GeometryFromText('%s', %s) ) %s
                     ) AS ksub
                     WHERE kmeans IN (%s)
-                    ''' %(geo_column_str, geo_column_str, BASE_K, geo_table,
+                    ''' %(geo_column_str, k, geo_table,
                           geo_table, geo_column_str, geo_column_str, query_geometry.ewkt, self.db_srid, filterstring,
                           kmeans_string ))
 

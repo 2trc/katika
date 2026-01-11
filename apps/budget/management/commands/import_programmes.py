@@ -3,7 +3,7 @@ import logging
 import os
 #from os import path
 import json
-from budget.models import BudgetProgramme, Chapitre
+from apps.budget.models import BudgetProgramme, Chapitre
 
 logger = logging.getLogger(__name__)
 
