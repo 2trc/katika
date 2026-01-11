@@ -297,7 +297,7 @@ INSTALLED_APPS = (
 #    'eseka',
     'incident',
     #'kthesis',
-    'kblog',
+    'apps.kblog',
     #'khistory',
     'jailed',
     'apps.covid19',

@@ -70,7 +70,7 @@ urlpatterns += [
     url(r'^about/', about, name='about'),
     url(r'^$', home, name='home'),
 
-    url(r'^blog/', include('kblog.urls')),
+    url(r'^blog/', include('apps.kblog.urls')),
     url(r'^jailed/', include('jailed.urls')),
     url(r'^covid19/', include('apps.covid19.urls')),
     url(r'^transcribe/', include('apps.transcribe.urls')),
