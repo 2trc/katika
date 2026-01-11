@@ -300,7 +300,7 @@ INSTALLED_APPS = (
     'kblog',
     #'khistory',
     'jailed',
-    'covid19',
+    'apps.covid19',
     'transcribe',
     'tender',
     'budget',
