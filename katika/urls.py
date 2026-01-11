@@ -73,7 +73,7 @@ urlpatterns += [
     url(r'^blog/', include('kblog.urls')),
     url(r'^jailed/', include('jailed.urls')),
     url(r'^covid19/', include('apps.covid19.urls')),
-    url(r'^transcribe/', include('transcribe.urls')),
+    url(r'^transcribe/', include('apps.transcribe.urls')),
     url(r'^tender/', include('tender.urls')),
     url(r'^budget/', include('budget.urls')),
 

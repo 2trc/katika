@@ -301,7 +301,7 @@ INSTALLED_APPS = (
     #'khistory',
     'jailed',
     'apps.covid19',
-    'transcribe',
+    'apps.transcribe',
     'tender',
     'budget',
 
