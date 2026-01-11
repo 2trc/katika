@@ -1,10 +1,10 @@
 from django.core.management.base import BaseCommand, CommandError
-from tender.models import ArmpEntry, TenderOwner
+from apps.tender.models import ArmpEntry, TenderOwner
 import requests
 from bs4 import BeautifulSoup
 import time, logging, os
-from armp.tender_collector import get_next_url
-from armp.tender_parser import get_tous_les_avis, parse_one_avis
+from apps.tender.armp.tender_collector import get_next_url
+from apps.tender.armp.tender_parser import get_tous_les_avis, parse_one_avis
 from pytz import timezone
 from datetime import datetime, timedelta
 from retry.api import retry_call
@@ -246,8 +246,6 @@ class Command(BaseCommand):
             crawl_with_dates(start_date, end_date)
 
         logger.info("Exiting!")
-
-
 
 
 

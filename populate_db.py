@@ -21,12 +21,12 @@ def populate():
 	i1 = Incarceration.objects.create(last_name="Ebosse", sex=0, prison=p1)
 	i2 = Incarceration.objects.create(last_name="Abama", first_name="Solange", sex=1, prison=p2)
 
-	from tender.models import TenderOwner
+	from apps.tender.models import TenderOwner
 
 	o1 = TenderOwner.objects.create(owner_id=1, short_name="PRC", full_name="La Présidence ôôôô")
 	o2 = TenderOwner.objects.create(owner_id=1000, short_name="Bizz", full_name="Bizz Group LTD")
 
-	from tender.models import ArmpEntry
+	from apps.tender.models import ArmpEntry
 	from datetime import datetime
 
 	ArmpEntry.objects.create(title="AO for a few TV monitors", link="https://localhost:8002", owner=o1, 

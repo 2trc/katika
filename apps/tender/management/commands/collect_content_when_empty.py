@@ -1,5 +1,5 @@
 from django.core.management.base import BaseCommand, CommandError
-from tender.models import ArmpEntry
+from apps.tender.models import ArmpEntry
 import requests
 from bs4 import BeautifulSoup
 import time

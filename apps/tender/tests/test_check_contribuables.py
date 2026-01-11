@@ -2,7 +2,7 @@ from django.test import TestCase
 from django.contrib.postgres.search import SearchQuery
 from django.db.models import Q
 
-from tender.management.commands.check_contribuables import compose_number_query, compose_text_query, compose_query
+from apps.tender.management.commands.check_contribuables import compose_number_query, compose_text_query, compose_query
 
 
 class TestCheckContribuables(TestCase):

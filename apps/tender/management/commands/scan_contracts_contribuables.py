@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand, CommandError
 import logging, os
-from tender.models import ArmpContract, WBContract,Entreprise
+from apps.tender.models import ArmpContract, WBContract, Entreprise
 from django.db.utils import IntegrityError
 from django.contrib.postgres.search import SearchVector, SearchQuery
 from django.db.models import Q

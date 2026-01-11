@@ -1,7 +1,7 @@
 from django.test import TestCase
 
-from tender.models import WBProject, WBContract
-from tender.management.commands.get_wb_contracts import convert_to_wb_contract
+from apps.tender.models import WBProject, WBContract
+from apps.tender.management.commands.get_wb_contracts import convert_to_wb_contract
 from django.db import IntegrityError
 from datetime import date
 
@@ -61,4 +61,3 @@ class TestWBContract(TestCase):
         self.assertEqual(contract_1.cost, 88933)
 
     
-

@@ -1,5 +1,5 @@
 from django.core.management.base import BaseCommand, CommandError
-from tender.models import ArmpEntry
+from apps.tender.models import ArmpEntry
 import logging
 
 logger = logging.getLogger(__name__)
@@ -27,4 +27,3 @@ class Command(BaseCommand):
         for r_en, r_fr in region_list.items():
 
             ArmpEntry.objects.filter(region=r_en).update(region=r_fr)
-

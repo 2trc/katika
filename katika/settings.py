@@ -302,7 +302,7 @@ INSTALLED_APPS = (
     'apps.jailed',
     'apps.covid19',
     'apps.transcribe',
-    'tender',
+    'apps.tender',
     'apps.budget',
 
 #    'transcribe',
@@ -389,7 +389,7 @@ LOGGING = {
             'level': 'WARNING',
             'propagate': True,
         },
-        'tender.management.commands': {
+        'apps.tender.management.commands': {
             'handlers': ['tender'],
             'level': 'DEBUG',
             'propagate': False,

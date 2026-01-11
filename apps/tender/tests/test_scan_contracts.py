@@ -1,7 +1,7 @@
 from django.test import TestCase
 
-from tender.models import Exercice
-from tender.management.commands.scan_contracts_contribuables import clean_enterprise_name\
+from apps.tender.models import Exercice
+from apps.tender.management.commands.scan_contracts_contribuables import clean_enterprise_name\
     , was_enterprise_active, get_registration_delta, min_registration
 from django.db import IntegrityError
 from datetime import date

@@ -1,7 +1,7 @@
 from django.test import TestCase
 
-from tender.models import WBProject
-from tender.management.commands.get_wb_projects import convert_to_wb_project, get_sector, get_theme
+from apps.tender.models import WBProject
+from apps.tender.management.commands.get_wb_projects import convert_to_wb_project, get_sector, get_theme
 from django.db import IntegrityError
 from datetime import date
 
@@ -88,4 +88,3 @@ class TestWBProject(TestCase):
 
         t3 = get_theme("Law reform!$!29!$!33")
         self.assertEqual(t3, "Law reform")
-

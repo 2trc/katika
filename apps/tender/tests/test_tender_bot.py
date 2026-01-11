@@ -1,7 +1,7 @@
 from django.test import TestCase
-from tender.models import ArmpEntry, TenderOwner
+from apps.tender.models import ArmpEntry, TenderOwner
 from datetime import datetime, timedelta
-from tender.management.commands.tender_twitter_bot import *
+from apps.tender.management.commands.tender_twitter_bot import *
 
 # Create your tests here.
 

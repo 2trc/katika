@@ -1,5 +1,5 @@
 from django.core.management.base import BaseCommand, CommandError
-from tender.models import WBProject, WBContract
+from apps.tender.models import WBProject, WBContract
 import requests
 import logging
 
@@ -128,7 +128,6 @@ class Command(BaseCommand):
             time.sleep(delay)
             
         logger.info("Exiting!")
-
 
 
 

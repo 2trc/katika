@@ -1,5 +1,5 @@
 from django.core.management.base import BaseCommand, CommandError
-from tender.models import WBProject
+from apps.tender.models import WBProject
 import requests
 from bs4 import BeautifulSoup
 import time, logging, os
@@ -227,7 +227,6 @@ class Command(BaseCommand):
                     logger.error("Error converting and saving project %s", e)
 
         logger.info("Exiting!")
-
 
 
 

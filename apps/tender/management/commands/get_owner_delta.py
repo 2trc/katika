@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand, CommandError
-from tender.models import TenderOwner
+from apps.tender.models import TenderOwner
 
-from armp.tender_collector import get_owner_list
+from apps.tender.armp.tender_collector import get_owner_list
 import requests
 from bs4 import BeautifulSoup
 
@@ -43,7 +43,7 @@ def persist_new_owners(o_dict):
 
     my_time = datetime.now().strftime("%Y-%m-%d-%H-%M")
 
-    file_name = "tender/new_owners/{}.csv".format(my_time)
+    file_name = "apps/tender/new_owners/{}.csv".format(my_time)
 
     with open(file_name, 'w', encoding='utf-8') as f:
 

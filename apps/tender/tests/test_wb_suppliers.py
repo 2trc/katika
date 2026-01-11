@@ -1,7 +1,7 @@
 from django.test import TestCase
 
-from tender.models import WBContract, WBSupplier
-from tender.management.commands.get_wb_suppliers import get_or_create_supplier, get_suppliers
+from apps.tender.models import WBContract, WBSupplier
+from apps.tender.management.commands.get_wb_suppliers import get_or_create_supplier, get_suppliers
 from django.db import IntegrityError
 from datetime import date
 
@@ -49,4 +49,3 @@ class TestWBSupplier(TestCase):
         self.assertEqual(s2.supplier_id, "471305")
 
         self.assertEqual(2, WBSupplier.objects.count())
-

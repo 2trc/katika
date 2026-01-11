@@ -3,7 +3,7 @@ import time
 from django.core.management.base import BaseCommand, CommandError
 from datetime import datetime, date
 import logging, os
-from tender.models import ArmpContract
+from apps.tender.models import ArmpContract
 from bs4 import BeautifulSoup as bs
 import re
 from django.db.utils import IntegrityError
@@ -137,4 +137,3 @@ class Command(BaseCommand):
                     time.sleep(5)
 
         logger.info("Exiting!")
-
