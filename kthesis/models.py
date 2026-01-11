@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib import admin
 from rest_framework import serializers
 from django import forms
-from person.models import Person
+from apps.person.models import Person
 from mezzanine.core.fields import FileField
 from mezzanine.utils.models import upload_to
 from django.utils.translation import ugettext_lazy as _

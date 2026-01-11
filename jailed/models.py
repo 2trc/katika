@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib.gis import forms
 from katika.models import NullsLastQuerySet
 from django.contrib import admin
-from person.models import Person, SEX
+from apps.person.models import Person, SEX
 from django.contrib.gis.db import models as geo_models
 from katika.models import AbstractTag
 from mapwidgets.widgets import GooglePointFieldWidget
@@ -158,4 +158,3 @@ class IncarcerationForm(forms.ModelForm):
         model = Incarceration
         fields = ('first_name', 'last_name', 'arrest_date', 'sex',
                   'tags', 'sources')
-

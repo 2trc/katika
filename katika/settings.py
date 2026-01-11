@@ -293,7 +293,7 @@ INSTALLED_APPS = (
     # "mezzanine.mobile",
     "social_django",
 
-    'person',
+    'apps.person',
 #    'eseka',
     'incident',
     #'kthesis',
