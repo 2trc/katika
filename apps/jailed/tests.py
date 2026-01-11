@@ -1,8 +1,8 @@
 from django.test import TestCase
 
-from jailed.models import IncarcerationTag, Incarceration
+from apps.jailed.models import IncarcerationTag, Incarceration
 
-from jailed.management.commands.jailed_twitter_bot import list_death_anniversaries, list_injust_birthdays
+from apps.jailed.management.commands.jailed_twitter_bot import list_death_anniversaries, list_injust_birthdays
 
 
 from datetime import datetime, timedelta
@@ -41,4 +41,3 @@ class DeceasedTestCase(TestCase):
     def test_deceased(self):
 
         self.fail("älso fail")
-

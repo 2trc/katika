@@ -2,7 +2,7 @@ from django.core.management.base import BaseCommand, CommandError
 import logging
 from datetime import datetime
 import time
-from jailed.models import Incarceration
+from apps.jailed.models import Incarceration
 import tweepy
 
 logger = logging.getLogger(__name__)

@@ -7,7 +7,7 @@ django.setup()
 
 def populate():
 
-	from jailed.models import Prison
+	from apps.jailed.models import Prison
 	from django.contrib.gis.geos import GEOSGeometry
 	if Prison.objects.exists():
 		return
@@ -16,7 +16,7 @@ def populate():
 	p1 = Prison.objects.create(name="Japap", location=p)
 	p2 = Prison.objects.create(name="ngata", location=p)
 
-	from jailed.models import Incarceration
+	from apps.jailed.models import Incarceration
 
 	i1 = Incarceration.objects.create(last_name="Ebosse", sex=0, prison=p1)
 	i2 = Incarceration.objects.create(last_name="Abama", first_name="Solange", sex=1, prison=p2)

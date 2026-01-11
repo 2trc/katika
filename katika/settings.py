@@ -299,7 +299,7 @@ INSTALLED_APPS = (
     #'kthesis',
     'apps.kblog',
     #'khistory',
-    'jailed',
+    'apps.jailed',
     'apps.covid19',
     'apps.transcribe',
     'tender',
@@ -394,7 +394,7 @@ LOGGING = {
             'level': 'DEBUG',
             'propagate': False,
         },
-        'jailed.management.commands': {
+        'apps.jailed.management.commands': {
             'handlers': ['jailed'],
             'level': 'DEBUG',
             'propagate': False,
