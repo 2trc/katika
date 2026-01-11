@@ -13,7 +13,7 @@ from mezzanine.generic.fields import KeywordsField
 from mezzanine.utils.urls import unique_slug
 from django.utils.text import slugify
 
-from kthesis.models import unique_slug_max_length
+from apps.kthesis.models import unique_slug_max_length
 
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Layout, Fieldset, Div, ButtonHolder, Submit
