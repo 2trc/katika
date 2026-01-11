@@ -386,7 +386,7 @@ class IncidentSerializer(serializers.ModelSerializer):
 
 """
 from django.db.models import Sum, Count
-from incident.models import Incident
+from apps.incident.models import Incident
 from django.db.models.functions import ExtractMonth, Extractyear
 
 c = Incident.objects.annotate(month=ExtractMonth('date')).annotate(year=ExtractMonth('date')).values('month').annotate(count=Sum('deaths')).

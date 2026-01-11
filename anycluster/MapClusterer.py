@@ -75,7 +75,7 @@ from django.db.models import Q, Min
 from django.apps import apps
 
 
-from incident.models import Incident
+from apps.incident.models import Incident
 
 import logging
 

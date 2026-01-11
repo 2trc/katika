@@ -34,13 +34,13 @@ def populate():
 	ArmpEntry.objects.create(title="Decision d'Attribution d'achat Numéro xxxx", 
 		link="https://localhost:8002", owner=o2, publication_datetime=datetime.today(), region="CENTRE")
 
-	from incident.models import IncidentType
+	from apps.incident.models import IncidentType
 	t = IncidentType()
 	t.name="No sure"
 	t.order_key=3
 	t.save()
 
-	from incident.models import Incident
+	from apps.incident.models import Incident
 	from datetime import date
 
 	Incident.objects.create(type=t, location=p, date=date.today())
