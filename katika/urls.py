@@ -75,7 +75,7 @@ urlpatterns += [
     url(r'^covid19/', include('apps.covid19.urls')),
     url(r'^transcribe/', include('apps.transcribe.urls')),
     url(r'^tender/', include('tender.urls')),
-    url(r'^budget/', include('budget.urls')),
+    url(r'^budget/', include('apps.budget.urls')),
 
 
     ## User mgnmt, signup, login, logout

@@ -303,7 +303,7 @@ INSTALLED_APPS = (
     'apps.covid19',
     'apps.transcribe',
     'tender',
-    'budget',
+    'apps.budget',
 
 #    'transcribe',
 

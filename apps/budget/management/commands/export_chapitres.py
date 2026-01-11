@@ -30,7 +30,7 @@ class Command(BaseCommand):
         ts = int(time())
 
         a = list(a.values())
-        with open(f'budget/budget-chapitre-{ts}.csv', 'w') as csv_file:
+        with open(f'apps/budget/budget-chapitre-{ts}.csv', 'w') as csv_file:
             fieldnames = list(a[0].keys())
             fieldnames = [fieldnames[-1]]+fieldnames[:-1]
             writer = csv.DictWriter(csv_file, fieldnames=fieldnames, extrasaction='ignore')

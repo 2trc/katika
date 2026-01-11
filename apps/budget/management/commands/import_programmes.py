@@ -50,13 +50,13 @@ class Command(BaseCommand):
 
         logger.info("Starting!")
 
-        folder_name = "budget/data/"
+        folder_name = "apps/budget/data/"
 
         for file_name in os.listdir(folder_name):
 
             logger.info("Handling %s", file_name)
 
-            with open(os.path.join("budget/data", file_name), "r") as f:
+            with open(os.path.join("apps/budget/data", file_name), "r") as f:
 
                 try:
                     in_json = json.load(f)
